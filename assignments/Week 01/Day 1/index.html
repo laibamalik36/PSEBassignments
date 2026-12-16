@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Engineering | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fc;
+            color: #26344a;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: #14243d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #f4b942;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f4b942;
+        }
+
+        .nav-btn {
+            background-color: #f4b942;
+            color: #14243d;
+            padding: 11px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 500px;
+            background: linear-gradient(
+                120deg,
+                #14243d,
+                #294c70
+            );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero-content .tag {
+            color: #f4b942;
+            letter-spacing: 3px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #f4b942;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #d5deeb;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: #f4b942;
+            color: #14243d;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-box {
+            width: 300px;
+            height: 300px;
+            background-color: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 32px;
+            color: #14243d;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: #68768a;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(20,36,61,0.07);
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid #f4b942;
+            box-shadow: 0 12px 30px rgba(20,36,61,0.12);
+        }
+
+        .card .icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #14243d;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #68768a;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            margin: 20px 10% 80px;
+            padding: 55px 30px;
+            text-align: center;
+            background-color: #e8eef7;
+            border-radius: 20px;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            color: #14243d;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #68768a;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #14243d;
+            color: white;
+            padding: 60px 10% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: #f4b942;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-column p {
+            color: #c3ccda;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 13px;
+        }
+
+        .footer-column ul li a {
+            color: #c3ccda;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #f4b942;
+            padding-left: 5px;
+        }
+
+        .social {
+            margin-top: 20px;
+        }
+
+        .social a {
+            display: inline-block;
+            color: #14243d;
+            background-color: #f4b942;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #40516b;
+            padding-top: 20px;
+            text-align: center;
+            color: #aebbd0;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-box {
+                width: 220px;
+                height: 220px;
+                font-size: 75px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Web<span>Craft.</span></div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-btn">Get Started</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="tag">WELCOME TO WEB ENGINEERING</div>
+
+            <h1>
+                Build Your Ideas
+                Into <span>Reality.</span>
+            </h1>
+
+            <p>
+                Explore the exciting world of web development.
+                Learn modern technologies, create beautiful websites
+                and turn your imagination into digital experiences.
+            </p>
+
+            <a href="#about" class="hero-btn">
+                Explore More →
+            </a>
+        </div>
+
+        <div class="hero-box">
+            💻
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <h2 class="section-heading">Discover Web Engineering</h2>
+
+        <p class="section-description">
+            Web Engineering combines creativity, technology and
+            problem-solving to build powerful, interactive and
+            user-friendly websites for the modern world.
+        </p>
+
+        <!-- SERVICE CARDS -->
+        <div class="cards" id="services">
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>
+                    Create responsive and modern websites using
+                    HTML, CSS and JavaScript.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎨</div>
+                <h3>Creative Design</h3>
+                <p>
+                    Design beautiful layouts with attractive colors,
+                    typography and user-friendly interfaces.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Modern Technology</h3>
+                <p>
+                    Discover new technologies and develop innovative
+                    digital solutions for real-world problems.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+
+        <h2>Ready to Start Your Journey?</h2>
+
+        <p>
+            Every great website starts with a simple idea.
+            Start learning, keep creating and build something amazing!
+        </p>
+
+        <a href="#contact" class="hero-btn">
+            Let's Get Started →
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>WebCraft.</h3>
+
+                <p>
+                    A platform dedicated to exploring web engineering,
+                    creativity and modern web technologies.
+                    Our goal is to turn ideas into meaningful
+                    digital experiences.
+                </p>
+
+                <div class="social">
+                    <a href="#">f</a>
+                    <a href="#">in</a>
+                    <a href="#">X</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+
+                <p>📧 Email: info@webcraft.com</p>
+                <p>📞 Phone: +92 300 1234567</p>
+                <p>📍 Location: Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 WebCraft. All Rights Reserved.
+                | Designed with ❤️
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
