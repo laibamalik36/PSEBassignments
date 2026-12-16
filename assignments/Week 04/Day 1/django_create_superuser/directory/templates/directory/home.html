@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments and Employees</title>
+</head>
+<body>
+    <h1>Departments</h1>
+    <ul>
+        {% for department in departments %}
+            <li>{{ department.name }}</li>
+        {% empty %}
+            <li>No departments added yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h1>Employees</h1>
+    <ul>
+        {% for employee in employees %}
+            <li>{{ employee.name }} - {{ employee.department.name }}</li>
+        {% empty %}
+            <li>No employees added yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
