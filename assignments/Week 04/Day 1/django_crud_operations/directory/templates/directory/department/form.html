@@ -1,0 +1,13 @@
+<h1>Department Form</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+  
+
+    {{ form.as_p }}
+
+    <button type="submit"> Save Department</button>
+    <a href="{% url 'department_list' %}">Cancel</a>
+</form>
+
