@@ -9,3 +9,5 @@ def home(request):
         "departments": departments,
         "employees": employees,
     })
+
+    
